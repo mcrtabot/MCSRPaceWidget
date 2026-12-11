@@ -43,15 +43,6 @@
 
   --id-highlighted-shadow-color: rgba(255, 128, 128, 1);
 
-  /* context markers (iron ingot, lava bucket, ...) */
-  --id-display-context: none;
-  --id-context-icon-size: 16px;
-  /* バーの下端とタイムの間に収まる位置 */
-  --id-context-icon-offset: calc(
-    var(--id-line-size) / 2 + var(--id-context-icon-size) / 2 + 1px
-  );
-  --id-context-icon-opacity: 0.9;
-
   --id-display-pace-text: block;
   --id-pace-text-gap: 0px;
   --id-pace-text-offset: 34px;
@@ -317,28 +308,4 @@
   filter: drop-shadow(0 0 3px var(--id-highlighted-shadow-color))
     drop-shadow(0 0 3px var(--id-highlighted-shadow-color))
     drop-shadow(0 0 3px var(--id-highlighted-shadow-color));
-}
-
-/* context マーカー。区間の境目ではないので別レイヤーにしてバーの下へ置く */
-.mcsr-indicator__context-container {
-  width: 100%;
-  position: relative;
-  top: var(--id-context-icon-offset);
-  display: var(--id-display-context, block);
-}
-
-.mcsr-indicator__context {
-  position: absolute;
-  height: var(--id-context-icon-size);
-  width: var(--id-context-icon-size);
-  transform: translate3d(-50%, -50%, 0);
-}
-
-.mcsr-indicator__context-icon {
-  height: var(--id-context-icon-size);
-  width: var(--id-context-icon-size);
-  background-size: var(--id-context-icon-size);
-  background-repeat: no-repeat;
-  opacity: var(--id-context-icon-opacity);
-  image-rendering: pixelated;
 }

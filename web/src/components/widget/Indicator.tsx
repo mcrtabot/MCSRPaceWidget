@@ -2,13 +2,7 @@ import React, { useContext, useMemo } from 'react';
 
 import { AppContext } from '../../context';
 import { skinFaceUrl, usePlayer, useThemeCSS, useThemeOverrides, useTimelineInfo } from '../../hooks';
-import {
-  calcPosition,
-  getContextItems,
-  getFaceStatus,
-  getTimelineDotItems,
-  getTimelineLineItems,
-} from '../../utils/indicator';
+import { calcPosition, getFaceStatus, getTimelineDotItems, getTimelineLineItems } from '../../utils/indicator';
 import { ThemeOverrides } from '../../utils/overrides';
 import { resolveScale } from '../../utils/scale';
 import { hasPBTime } from '../../utils/utils';
@@ -127,12 +121,6 @@ export const Indicator = () => {
   const pbLineItems = hasPB ? getTimelineLineItems(visiblePbTimeline, pbExtent, denominator) : [];
   const lineItems = getTimelineLineItems(timeline, paceIGT || 0, denominator);
 
-  // 出す・出さないはテーマCSSの --id-display-context が決める
-  const contextItems = useMemo(
-    () => getContextItems(timelineData.context ?? [], denominator),
-    [timelineData.context, denominator],
-  );
-
   return (
     <div
       className={classNames.join(' ')}
@@ -180,19 +168,6 @@ export const Indicator = () => {
             className={`mcsr-indicator__dot mcsr-indicator__dot--pace mcsr-indicator__dot--${dotItem.type}`}
             style={{ left: dotItem.left }}
           />
-        ))}
-      </div>
-      <div className="mcsr-indicator__context-container">
-        {contextItems.map(({ left, item }) => (
-          <div
-            key={`${item.type}_${item.igt}`}
-            className="mcsr-indicator__context"
-            style={{ left }}
-            data-context={item.type}
-            data-label={setting.contextLabel?.[item.type] ?? item.type}
-          >
-            <TimelineIcon className="mcsr-indicator__context-icon" type={item.type} />
-          </div>
         ))}
       </div>
       <div className="mcsr-indicator__timeline-container mcsr-indicator__timeline-container--pb">

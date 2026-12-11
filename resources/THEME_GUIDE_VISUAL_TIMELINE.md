@@ -14,9 +14,6 @@ CSS reference for `indicator.css`. For general theme development, see [Theme Dev
     .mcsr-indicator__dot.mcsr-indicator__dot--track Track dots (only without a PB)
     .mcsr-indicator__dot.mcsr-indicator__dot--pb    PB dots
     .mcsr-indicator__dot.mcsr-indicator__dot--pace  Pace dots
-  .mcsr-indicator__context-container                Context marker layer (opt-in)
-    .mcsr-indicator__context                        [data-context] [data-label]
-      .mcsr-indicator__context-icon                 Item icon (background-image)
   .mcsr-indicator__timeline-container--pb           PB icon layer
     .mcsr-indicator__item                           [data-segment] [data-status]
       .mcsr-indicator__icon-container
@@ -103,32 +100,6 @@ On Pace `.mcsr-indicator__item`. Whether this split is faster than PB.
 | `true`  | Split faster than PB       |
 | `false` | Split same or slower than PB |
 
-### `data-context`
-
-On `.mcsr-indicator__context`. The context marker's type. Context markers are the points
-inside a segment (getting iron, looting a bastion) rather than the segment boundaries, so
-they live in their own layer and never affect how the bar is painted.
-
-| Value                    | Marker                        |
-| ------------------------ | ----------------------------- |
-| `obtain_iron_ingot`      | Smelted the first iron        |
-| `obtain_iron_pickaxe`    | Crafted an iron pickaxe       |
-| `obtain_lava_bucket`     | Filled a lava bucket          |
-| `distract_piglin`        | Distracted a piglin with gold |
-| `loot_bastion`           | Looted a bastion chest        |
-| `obtain_obsidian`        | Obtained obsidian             |
-| `obtain_crying_obsidian` | Obtained crying obsidian      |
-| `obtain_blaze_rod`       | Obtained a blaze rod          |
-
-Every marker is drawn at its own position; markers close in time overlap rather than
-being merged. `data-label` carries the marker's name and is available to CSS through
-`attr(data-label)`.
-
-Whether they are drawn is decided entirely by `--id-display-context`, which is `none`
-unless the theme sets it. A theme that styles nothing here renders the markers at zero
-size, so leaving the token alone costs nothing. Names come from `"contextLabel"` in
-`setting.json`.
-
 ## Face Classes
 
 | Class                           | Condition          |
@@ -213,15 +184,6 @@ separate the horizontal drift from the vertical clearance; mixing them into the 
 
 `--id-pace-text-push` is set by the theme itself and should not be overridden: it cancels
 the row shift applied when there is no PB, which would otherwise drag the time onto the bar.
-
-### Context Markers
-
-| Variable                    | Description                                | Default                          |
-| --------------------------- | ------------------------------------------ | -------------------------------- |
-| `--id-context-icon-size`    | Marker icon size                           | `16px`                           |
-| `--id-context-icon-offset`  | Marker row vertical offset                 | clears the bar                   |
-| `--id-context-icon-opacity` | Marker icon opacity                        | `0.9`                            |
-| `--id-context-space`        | Height the marker row claims. The time drops by this much while markers are shown, and returns to its usual place when they are not | icon size + 10px |
 
 ### Face Character
 
@@ -337,7 +299,6 @@ Set to `none` to hide, or leave unset (commented out) to show.
 | `--id-display-pace-text-label` | Split name in pace text   |
 | `--id-display-pace-text-time`  | Split time in pace text   |
 | `--id-display-pace-text-diff`  | Diff in pace text         |
-| `--id-display-context`         | Context marker layer (`none` by default) |
 | `--id-display-track`           | Empty track and its minute dots |
 
 ### Text Layout

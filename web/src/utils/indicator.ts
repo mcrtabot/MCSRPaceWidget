@@ -1,4 +1,4 @@
-import { ContextMarker, TimelineItem } from '../types';
+import { TimelineItem } from '../types';
 
 /** 0..1 の割合。位置の比較に使う。表示に使うのは calcPosition の方 */
 const calcRatio = (igt?: number | null, pbFinalIGT?: number | null): number => {
@@ -108,16 +108,3 @@ export const getFaceStatus = (
 
   return 'normal';
 };
-
-export type ContextItem = {
-  left: string;
-  item: ContextMarker;
-};
-
-/** context マーカーの位置。近いものが重なっても、まとめずに全部返す */
-export const getContextItems = (context: ContextMarker[], denominator: number): ContextItem[] =>
-  [...context]
-    .sort((a, b) => a.igt - b.igt)
-    // 分母の外は画面の外なので描かない
-    .filter((item) => item.igt <= denominator)
-    .map((item) => ({ left: calcPosition(item.igt, denominator), item }));
