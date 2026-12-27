@@ -61,6 +61,12 @@ public class EventList {
         ObjectMapper mapper = new ObjectMapper();
 
         String instancePath = Utils.getInstancePath();
+        File dataDir = new File(instancePath + separator + "speedrunigt" + separator + "data");
+        if (!new File(dataDir, "timer.igt").exists() && !new File(dataDir, "timer.igt.old").exists()) {
+            // 入った直後でまだ何も記録されていない。エラーにすると前のワールドの表示が残る
+            return new EventList(new ArrayList<Event>(), null);
+        }
+
         JsonNode json;
         try {
             String path = instancePath + separator + "speedrunigt" + separator + "data" + separator + "timer.igt";

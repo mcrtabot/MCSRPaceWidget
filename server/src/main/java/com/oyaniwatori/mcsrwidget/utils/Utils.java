@@ -620,7 +620,19 @@ public class Utils {
         return null;
     }
 
+    /** いまのワールドのパス。ログから分からなければ latest_world.json のものを使う */
     public static String getInstancePath() throws IOException {
+        String latestWorldPath = getLatestWorldPath();
+
+        // latestWorldPath は <.minecraft>/saves/<ワールド名>
+        File savesDir = new File(latestWorldPath).getParentFile();
+        File minecraftDir = savesDir == null ? null : savesDir.getParentFile();
+        String joinedWorldPath = minecraftDir == null ? null : WorldLog.findWorldPath(minecraftDir);
+
+        return joinedWorldPath != null ? joinedWorldPath : latestWorldPath;
+    }
+
+    private static String getLatestWorldPath() throws IOException {
         String separator = File.separator;
         String latestWorldFilePath = System.getProperty("user.home") + separator + "speedrunigt" + separator
                 + "latest_world.json";
