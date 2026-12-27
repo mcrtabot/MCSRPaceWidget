@@ -1,6 +1,7 @@
 package com.oyaniwatori.mcsrwidget.gui;
 
 import java.io.File;
+import java.io.InputStream;
 import java.net.URL;
 
 import javax.swing.JButton;
@@ -18,6 +19,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.net.URI;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.oyaniwatori.mcsrwidget.utils.Utils;
 
 public class AppFrame extends JFrame {
@@ -25,7 +27,7 @@ public class AppFrame extends JFrame {
     private JPanel contentPane;
 
     public AppFrame() {
-        super("MCSR Pace Widget Server");
+        super(createTitle());
 
         this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -90,6 +92,17 @@ public class AppFrame extends JFrame {
 		gbcConfigFolderButton.gridx = 0;
 		gbcConfigFolderButton.gridy = 3;
 		contentPane.add(configFolderButton, gbcConfigFolderButton);
+    }
+
+    /** バージョンは jar に入っている jingle.plugin.json のものを使う */
+    private static String createTitle() {
+        String title = "MCSR Pace Widget Server";
+        try (InputStream is = AppFrame.class.getResourceAsStream("/jingle.plugin.json")) {
+            return title + " v" + new ObjectMapper().readTree(is).get("version").asText();
+        } catch (Exception e) {
+            // タイトルのために起動を止めない
+            return title;
+        }
     }
 
     /** ホームのコンフィグフォルダを Finder / エクスプローラーで開く */
